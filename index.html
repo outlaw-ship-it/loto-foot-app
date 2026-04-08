@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>estimateur-combinaisons-v6</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{--bg:#f7f6f2;--surface:#f9f8f5;--surface2:#fbfbf9;--offset:#edeae5;--border:#d4d1ca;--text:#28251d;--muted:#7a7974;--primary:#01696f;--primary2:#0c4e54;--success:#437a22;--warn:#964219;--err:#a12c7b;--r:.9rem;--shadow:0 4px 12px rgba(20,18,15,.08);--body:'Satoshi',sans-serif;--display:'Boska',serif}
+[data-theme="dark"]{--bg:#171614;--surface:#1c1b19;--surface2:#201f1d;--offset:#22211f;--border:#393836;--text:#cdccca;--muted:#979591;--primary:#4f98a3;--primary2:#227f8b;--success:#6daa45;--warn:#bb653b;--err:#d163a7;--shadow:0 4px 12px rgba(0,0,0,.28)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body)} button,input,select,textarea{font:inherit} button{cursor:pointer}
+.app{max-width:1220px;margin:auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0 16px}.brand{display:flex;gap:10px;align-items:center;font-weight:700}.brand svg{width:36px;height:36px;color:var(--primary)}
+.hero,.panel{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1px solid color-mix(in oklab,var(--text) 10%, transparent);border-radius:16px;box-shadow:var(--shadow)}.hero{padding:24px;margin-bottom:18px}.panel{padding:24px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{padding:12px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-weight:700}.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}.tabpanel{display:none}.tabpanel.active{display:block}
+h1{font:700 clamp(2rem,4vw,4rem)/1.02 var(--display);max-width:11ch;margin:0 0 14px} h2{margin:0 0 14px;font-size:1.7rem} p{margin:0 0 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:7px}label{font-weight:700;font-size:.95rem}
+input,select,textarea{width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text)} textarea{min-height:160px;resize:vertical}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.btn{border:none;padding:14px 16px;border-radius:12px;font-weight:700}.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary2)}.btn-secondary{background:var(--offset);color:var(--text)}
+.card{padding:16px;border-radius:14px;background:var(--offset);border:1px solid color-mix(in oklab,var(--text) 10%, transparent)}.list{display:grid;gap:12px;margin-top:16px}.match{display:grid;grid-template-columns:60px 1.2fr repeat(3,100px) 100px;gap:12px;align-items:center}.combo{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}.seq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.15rem;font-weight:700;letter-spacing:.08em}.small{font-size:.92rem;color:var(--muted)}.badge{display:inline-flex;padding:.3rem .6rem;border-radius:999px;font-size:.76rem;font-weight:700}.ok{background:color-mix(in oklab,var(--success) 18%, transparent);color:var(--success)}.warn{background:color-mix(in oklab,var(--warn) 18%, transparent);color:var(--warn)}.err{background:color-mix(in oklab,var(--err) 18%, transparent);color:var(--err)}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}.stat{padding:16px;border-radius:14px;background:var(--offset)}.stat strong{display:block;font-size:1.3rem}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media(max-width:980px){.grid,.grid3,.grid4,.stats{grid-template-columns:1fr}.match,.combo{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 34 24 10l15 24"/><path d="M17 29h14"/><circle cx="24" cy="29" r="10"/></svg><span>Rapport 1N2 Builder V6</span></div><button class="btn btn-secondary" id="themeBtn">🌙</button></header>
+<section class="hero"><h1>V6 avec import Pronosoft renforcé pour Loto Foot 7 et 8.</h1><p>Cette version lit mieux les pages Pronosoft Loto Sports, accepte plusieurs formats de texte, propose un test de connexion, et ajoute un mode secours où tu peux coller directement le texte brut de la page si l’import automatique échoue.</p><div class="actions"><button class="btn btn-primary" id="toImport">Tester l’import</button><button class="btn btn-secondary" id="loadSample51">Charger grille 51</button></div></section>
+<nav class="tabs"><button class="tab active" data-tab="import">Import</button><button class="tab" data-tab="matchs">Matchs</button><button class="tab" data-tab="filtres">Filtres</button><button class="tab" data-tab="combos">Combinaisons</button><button class="tab" data-tab="systeme">Système</button></nav>
+<section class="tabpanel active" id="tab-import"><div class="panel"><h2>Import Pronosoft</h2><div class="grid"><div class="field"><label for="sourceUrl">URL Pronosoft</label><input id="sourceUrl" type="url" placeholder="https://www.pronosoft.com/fr/lotosports/repartition/loto-foot-8/2026-grille-51/"></div><div class="field"><label for="count">Nombre de combinaisons</label><input id="count" type="number" min="5" max="600" value="120"></div></div><div class="actions"><button class="btn btn-primary" id="fetchBtn">Importer automatiquement</button><button class="btn btn-secondary" id="testBtn">Tester l’URL</button></div><div class="card" style="margin-top:16px"><div class="small">Statut</div><div id="status">En attente d’une URL Pronosoft.</div></div><div class="field" style="margin-top:16px"><label for="manualText">Secours : colle ici le texte brut de la page Pronosoft</label><textarea id="manualText" placeholder="Colle ici le texte de la page si l’import auto échoue..."></textarea></div><div class="actions"><button class="btn btn-secondary" id="parseManualBtn">Analyser le texte collé</button><button class="btn btn-secondary" id="fillUrl51">Mettre l’URL grille 51</button></div></div></section>
+<section class="tabpanel" id="tab-matchs"><div class="panel"><h2>Matchs détectés</h2><div class="list" id="matchesList"></div></div></section>
+<section class="tabpanel" id="tab-filtres"><div class="panel"><h2>Filtres</h2><div class="grid3"><div class="field"><label for="band">Tranche de rapport</label><select id="band"><option value="safe">Faible rapport</option><option value="medium" selected>Rapport moyen</option><option value="high">Gros rapport</option><option value="jackpot">Très gros rapport</option></select></div><div class="field"><label for="risk">Profil</label><select id="risk"><option value="prudent">Prudent</option><option value="balanced" selected>Équilibré</option><option value="aggressive">Agressif</option></select></div><div class="field"><label for="minNote">Moyenne note mini</label><input id="minNote" type="number" step="0.01" value="0.00"></div></div><div class="grid4" style="margin-top:12px"><div class="field"><label for="maxNote">Moyenne note maxi</label><input id="maxNote" type="number" step="0.01" value="1.00"></div><div class="field"><label for="min1">Min 1</label><input id="min1" type="number" value="1"></div><div class="field"><label for="max1">Max 1</label><input id="max1" type="number" value="6"></div><div class="field"><label for="minN">Min N</label><input id="minN" type="number" value="0"></div></div><div class="grid4" style="margin-top:12px"><div class="field"><label for="maxN">Max N</label><input id="maxN" type="number" value="4"></div><div class="field"><label for="min2">Min 2</label><input id="min2" type="number" value="0"></div><div class="field"><label for="max2">Max 2</label><input id="max2" type="number" value="4"></div><div class="field"><label for="minSurprise">Surprise mini</label><input id="minSurprise" type="number" step="0.01" value="0.00"></div></div><div class="grid3" style="margin-top:12px"><div class="field"><label for="maxSurprise">Surprise maxi</label><input id="maxSurprise" type="number" step="0.01" value="1.00"></div><div class="field"><label for="minStrong">Nb signes forts min</label><input id="minStrong" type="number" value="0"></div><div class="field"><label for="maxStrong">Nb signes forts max</label><input id="maxStrong" type="number" value="8"></div></div><div class="actions"><button class="btn btn-primary" id="generateBtn">Générer avec filtres</button></div></div></section>
+<section class="tabpanel" id="tab-combos"><div class="panel"><h2>Combinaisons</h2><div class="stats"><div class="stat"><span class="small">Combos</span><strong id="comboCount">—</strong></div><div class="stat"><span class="small">Moy. 1</span><strong id="avg1">—</strong></div><div class="stat"><span class="small">Moy. N</span><strong id="avgN">—</strong></div><div class="stat"><span class="small">Moy. 2</span><strong id="avg2">—</strong></div><div class="stat"><span class="small">Moy. note</span><strong id="avgNote">—</strong></div></div><div class="actions"><button class="btn btn-secondary" id="copyBtn">Copier</button><button class="btn btn-secondary" id="exportBtn">Exporter CSV</button></div><div class="list" id="results"></div></div></section>
+<section class="tabpanel" id="tab-systeme"><div class="panel"><h2>Lecture système</h2><div class="stats"><div class="stat"><span class="small">Bases</span><strong id="baseCount">—</strong></div><div class="stat"><span class="small">Doubles</span><strong id="doubleCount">—</strong></div><div class="stat"><span class="small">Triples</span><strong id="tripleCount">—</strong></div><div class="stat"><span class="small">Volume brut</span><strong id="rawVolume">—</strong></div><div class="stat"><span class="small">Difficulté</span><strong id="difficultyVal">—</strong></div></div><div class="list" id="systemList"></div></div></section>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let matches=[], combos=[], systemRows=[], pageDifficulty=null;
+const profiles={safe:{'1':0.60,'N':0.22,'2':0.18},medium:{'1':0.45,'N':0.28,'2':0.27},high:{'1':0.33,'N':0.31,'2':0.36},jackpot:{'1':0.22,'N':0.30,'2':0.48}};
+const risks={prudent:{boost1:1.16,boostN:.95,boost2:.9,doubleThreshold:.25,tripleThreshold:.40},balanced:{boost1:1,boostN:1,boost2:1,doubleThreshold:.20,tripleThreshold:.32},aggressive:{boost1:.9,boostN:1.05,boost2:1.12,doubleThreshold:.15,tripleThreshold:.26}};
+function setTheme(){const r=document.documentElement,b=$('#themeBtn');let t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);b.textContent=t==='dark'?'☀️':'🌙';b.onclick=()=>{t=t==='dark'?'light':'dark';r.setAttribute('data-theme',t);b.textContent=t==='dark'?'☀️':'🌙';};}
+function setTab(name){$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));$$('.tabpanel').forEach(x=>x.classList.toggle('active',x.id===`tab-${name}`));}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'));});}); document.getElementById('toImport').addEventListener('click',function(){setTab('import');});
+function normalizeText(text){return text.replace(/ /g,' ').replace(/
+/g,'').replace(/[ ]{2,}/g,' ');}
+function num(v){return parseFloat(String(v).replace('%','').replace(',','.').trim());}
+function computeSurprise(m){const arr=[m.p1,m.pN,m.p2].sort((a,b)=>b-a); return +(1-((arr[0]-arr[1])/100)).toFixed(3);}
+function parsePronosoftText(raw){const text=normalizeText(raw); let difficulty=(text.match(/Indice de difficulté[^\d]*([\d]+,[\d]+)/i)||[])[1]; difficulty=difficulty?num(difficulty):null;
+  const lines=text.split('
+').map(s=>s.trim()).filter(Boolean);
+  const items=[];
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i];
+    const m=line.match(/^[-•]?\s*(\d+)\.\s*(.+)$/);
+    if(m){
+      const name=m[2].trim();
+      const nums=[];
+      for(let j=i+1;j<Math.min(i+8,lines.length);j++){
+        if(/^[-•]?\s*\d+\./.test(lines[j])) break;
+        if(/^([\d]+(?:[.,][\d]+)?)%$/.test(lines[j])) nums.push(num(lines[j]));
+      }
+      if(nums.length>=3) items.push({name,p1:nums[0],pN:nums[1],p2:nums[2]});
+    }
+  }
+  if(!items.length){
+    const regex=/[-•]?\s*(\d+)\.\s*([^
+]+)
+\s*([\d]+(?:[.,][\d]+)?)%
+\s*([\d]+(?:[.,][\d]+)?)%
+\s*([\d]+(?:[.,][\d]+)?)%/g;
+    let m; while((m=regex.exec(text))!==null){items.push({name:m[2].trim(),p1:num(m[3]),pN:num(m[4]),p2:num(m[5])});}
+  }
+  const clean=[]; const seen=new Set();
+  items.forEach(it=>{ const key=it.name+'|'+it.p1+'|'+it.pN+'|'+it.p2; if(!seen.has(key)&&it.p1<=100&&it.pN<=100&&it.p2<=100){seen.add(key); clean.push({...it,surprise:computeSurprise(it)});} });
+  return {matches:clean,difficulty};
+}
+async function importAuto(){const url=$('#sourceUrl').value.trim(); if(!url) return $('#status').textContent='Colle une URL Pronosoft.'; $('#status').textContent='Test et lecture de la page en cours...'; try{const res=await fetch(url); const txt=await res.text(); const parsed=parsePronosoftText(txt); if(!parsed.matches.length) throw new Error('Aucun match détecté'); matches=parsed.matches; pageDifficulty=parsed.difficulty; renderMatches(); buildSystem(); generate(); $('#status').innerHTML=`Import réussi : <span class="mono">${matches.length}</span> match(s) détecté(s).${pageDifficulty!==null?' Difficulté : '+pageDifficulty+'/10.':''}`; setTab('matchs');}catch(e){$('#status').innerHTML=`Échec auto : ${e.message}. Essaie le collage manuel du texte brut.`;}}
+async function testUrl(){const url=$('#sourceUrl').value.trim(); if(!url) return $('#status').textContent='Colle une URL.'; $('#status').textContent='Test de l’URL...'; try{const res=await fetch(url); const txt=await res.text(); $('#status').innerHTML=`URL accessible. Taille reçue : <span class="mono">${txt.length}</span> caractères.`;}catch(e){$('#status').textContent='Test échoué : '+e.message;}}
+function parseManual(){const raw=$('#manualText').value.trim(); if(!raw) return $('#status').textContent='Colle le texte brut de la page.'; const parsed=parsePronosoftText(raw); if(!parsed.matches.length) return $('#status').textContent='Aucun match détecté dans le texte collé.'; matches=parsed.matches; pageDifficulty=parsed.difficulty; renderMatches(); buildSystem(); generate(); $('#status').innerHTML=`Texte analysé : <span class="mono">${matches.length}</span> match(s) détecté(s).`; setTab('matchs');}
+function renderMatches(){const box=$('#matchesList'); box.innerHTML=''; matches.forEach((m,i)=>{const d=document.createElement('div'); d.className='card match'; d.innerHTML=`<div><strong>M${i+1}</strong></div><div>${m.name}</div><div>1 ${m.p1}%</div><div>N ${m.pN}%</div><div>2 ${m.p2}%</div><div>S ${m.surprise}</div>`; box.appendChild(d);});}
+function weightedPick(weights){const entries=Object.entries(weights); const total=entries.reduce((s,[,v])=>s+v,0); let r=Math.random()*total; for(const [k,v] of entries){r-=v; if(r<=0) return k;} return entries[entries.length-1][0];}
+function countSigns(seq){return [...seq].reduce((a,s)=>(a[s]++,a),{'1':0,'N':0,'2':0});}
+function noteOf(match,s){return (s==='1'?match.p1:(s==='N'?match.pN:match.p2))/100;}
+function strongCount(seq){let c=0; [...seq].forEach((s,i)=>{if(noteOf(matches[i],s)>=0.45)c++;}); return c;}
+function valid(seq,avgNote,avgSur){const c=countSigns(seq); if(c['1']<+$('#min1').value||c['1']>+$('#max1').value) return false; if(c['N']<+$('#minN').value||c['N']>+$('#maxN').value) return false; if(c['2']<+$('#min2').value||c['2']>+$('#max2').value) return false; if(avgNote<+$('#minNote').value||avgNote>+$('#maxNote').value) return false; if(avgSur<+$('#minSurprise').value||avgSur>+$('#maxSurprise').value) return false; const sc=strongCount(seq); if(sc<+$('#minStrong').value||sc>+$('#maxStrong').value) return false; return true;}
+function generate(){if(!matches.length) return; const profile=profiles[$('#band').value], risk=risks[$('#risk').value], count=Math.max(5,Math.min(600,+$('#count').value||120)); const map=new Map(); let loops=0; while(map.size<count && loops<count*2800){loops++; const seq=matches.map(m=>weightedPick({'1':profile['1']*(m.p1/100)*risk.boost1,'N':profile['N']*(m.pN/100)*risk.boostN,'2':profile['2']*(m.p2/100)*risk.boost2})).join(''); const avgNote=[...seq].reduce((s,ch,i)=>s+noteOf(matches[i],ch),0)/seq.length; const avgSur=[...seq].reduce((s,ch,i)=>s+(1-noteOf(matches[i],ch)),0)/seq.length; if(valid(seq,avgNote,avgSur)) map.set(seq,{avgNote,avgSur}); }
+  combos=[...map.entries()].map(([seq,v])=>({seq,...v})).sort((a,b)=>b.avgNote-a.avgNote); renderCombos(); buildSystem();}
+function renderCombos(){const box=$('#results'); box.innerHTML=''; $('#comboCount').textContent=combos.length; if(!combos.length){box.innerHTML='<div class="card">Aucune combinaison gardée. Desserre un peu les filtres.</div>'; $('#avg1').textContent='—';$('#avgN').textContent='—';$('#avg2').textContent='—';$('#avgNote').textContent='—'; return;} const t={1:0,N:0,2:0,n:0}; combos.forEach(x=>{const c=countSigns(x.seq); t[1]+=c['1']; t.N+=c['N']; t[2]+=c['2']; t.n+=x.avgNote;}); $('#avg1').textContent=(t[1]/combos.length).toFixed(1); $('#avgN').textContent=(t.N/combos.length).toFixed(1); $('#avg2').textContent=(t[2]/combos.length).toFixed(1); $('#avgNote').textContent=(t.n/combos.length).toFixed(3); combos.forEach((x,i)=>{const c=countSigns(x.seq); const d=document.createElement('div'); d.className='card combo'; d.innerHTML=`<span class="badge ${x.avgNote>=0.45?'ok':'warn'}">#${i+1}</span><div><div class="seq">${x.seq}</div><div class="small">1=${c['1']} · N=${c['N']} · 2=${c['2']} · note=${x.avgNote.toFixed(3)} · surprise=${x.avgSur.toFixed(3)}</div></div><div class="small">${x.seq.length} matchs</div>`; box.appendChild(d);});}
+function buildSystem(){const risk=risks[$('#risk').value]; const box=$('#systemList'); box.innerHTML=''; let bases=0,doubles=0,triples=0,volume=1; systemRows=[]; matches.forEach((m,i)=>{const ord=[['1',m.p1],['N',m.pN],['2',m.p2]].sort((a,b)=>b[1]-a[1]); let type='BASE', signs=ord[0][0]; if(m.surprise>=risk.tripleThreshold){type='TRIPLE'; signs='1N2'; triples++; volume*=3;} else if(m.surprise>=risk.doubleThreshold){type='DOUBLE'; signs=ord[0][0]+ord[1][0]; doubles++; volume*=2;} else bases++; systemRows.push({match:i+1,name:m.name,type,signs}); const d=document.createElement('div'); d.className='card'; d.innerHTML=`<strong>M${i+1} · ${m.name}</strong><div class="small">1=${m.p1}% · N=${m.pN}% · 2=${m.p2}% · surprise=${m.surprise}</div><div class="small">${type} · ${signs}</div>`; box.appendChild(d);}); $('#baseCount').textContent=bases; $('#doubleCount').textContent=doubles; $('#tripleCount').textContent=triples; $('#rawVolume').textContent=volume; $('#difficultyVal').textContent=pageDifficulty===null?'—':pageDifficulty;}
+function copyCombos(){const text=combos.map(x=>x.seq).join('
+'); if(!text) return; navigator.clipboard.writeText(text); $('#copyBtn').textContent='Copié'; setTimeout(()=>$('#copyBtn').textContent='Copier',1200);}
+function exportCsv(){if(!combos.length) return; const rows=['rang,combinaison,nb1,nbN,nb2,moyenne_note,moyenne_surprise']; combos.forEach((x,i)=>{const c=countSigns(x.seq); rows.push([i+1,x.seq,c['1'],c['N'],c['2'],x.avgNote.toFixed(3),x.avgSur.toFixed(3)].join(','));}); const blob=new Blob([rows.join('
+')],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rapport-1N2-v6.csv'; a.click(); URL.revokeObjectURL(a.href);}
+const sample51=`# Répartition des pronostics sur les grilles Loto Foot 7 et 8
+
+## Répartition 1N2 des joueurs (584 pronostics)
+- 1.Paris SG - Liverpool
+
+  63,2%
+
+  23,8%
+
+  13,1%
+- 2.FC Barcelone - Atl. Madrid
+
+  63,6%
+
+  25,5%
+
+  10,9%
+- 3.Braga - Betis Séville
+
+  45,1%
+
+  32,3%
+
+  22,6%
+- 4.Göztepe AS - Galatasaray
+
+  11,2%
+
+  24,0%
+
+  64,8%
+- 5.Atromitos - Kifisias AE
+
+  59,2%
+
+  30,8%
+
+  10,0%
+- 6.Al Ittihad FC - Neom SC
+
+  63,0%
+
+  24,1%
+
+  13,0%
+- 7.Al Feiha - Al Ahli SC
+
+  27,3%
+
+  29,4%
+
+  43,3%
+- 8.Al Hilal - Al Kholood
+
+  72,1%
+
+  19,6%
+
+  8,27%
+
+### Indice de difficulté :
+
+7,28`;
+document.getElementById('fetchBtn').addEventListener('click',importAuto); document.getElementById('testBtn').addEventListener('click',testUrl); document.getElementById('parseManualBtn').addEventListener('click',parseManual); document.getElementById('generateBtn').addEventListener('click',function(){generate(); setTab('combos');}); document.getElementById('copyBtn').addEventListener('click',copyCombos); document.getElementById('exportBtn').addEventListener('click',exportCsv); document.getElementById('fillUrl51').addEventListener('click',function(){document.getElementById('sourceUrl').value='https://www.pronosoft.com/fr/lotosports/repartition/loto-foot-8/2026-grille-51/';}); document.getElementById('loadSample51').addEventListener('click',function(){document.getElementById('manualText').value=sample51; parseManual();});
+setTheme();
+setTab('import');
+</script>
+</body>
+</html>
